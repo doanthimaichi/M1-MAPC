@@ -1,0 +1,68 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "org.example.visiteurs.v1.structure" {
+  interface Fichier
+  abstract class FichierAbstrait {
+    - nom: String
+    - proprietaire: String
+  }
+  class FichierSimple
+  class Lien {
+    - cible: Fichier
+  }
+  class Repertoire {
+    - elements: Map<String, Fichier>
+  }
+}
+
+package "org.example.visiteurs.v1.visiteurs" {
+  interface VisiteurFichiers<T>
+  class VisiteurAffiche
+  class VisiteurCompteFeuille
+  class VisiteurCompteType
+}
+
+' v2
+package "org.example.visiteurs.v2.structure" {
+  interface Fichier2
+  abstract class FichierAbstrait2
+  class FichierSimple2
+  class Lien2
+  class Repertoire2
+}
+
+package "org.example.visiteurs.v2.visiteurs" {
+  interface VisiteurFichiers2<T>
+  abstract class VisiteurAbstrait2<T>
+  class VisiteurAffiche2
+  class VisiteurCompteFeuille2
+  class VisiteurCompteType2
+}
+
+'Relations v1
+FichierAbstrait --|> Fichier
+FichierSimple --|> FichierAbstrait
+Lien --|> FichierAbstrait
+Repertoire --|> FichierAbstrait
+Repertoire "1" *-- "*" Fichier : elements
+Lien "1" --> "1" Fichier : cible
+
+VisiteurFichiers <|.. VisiteurAffiche
+VisiteurFichiers <|.. VisiteurCompteFeuille
+VisiteurFichiers <|.. VisiteurCompteType
+
+'Relations v2
+FichierAbstrait2 --|> Fichier2
+FichierSimple2 --|> FichierAbstrait2
+Lien2 --|> FichierAbstrait2
+Repertoire2 --|> FichierAbstrait2
+Repertoire2 "1" *-- "*" Fichier2 : elements
+Lien2 "1" --> "1" Fichier2 : cible
+
+VisiteurFichiers2 <|.. VisiteurAbstrait2
+VisiteurAbstrait2 <|.. VisiteurAffiche2
+VisiteurAbstrait2 <|.. VisiteurCompteFeuille2
+VisiteurAbstrait2 <|.. VisiteurCompteType2
+
+@enduml
